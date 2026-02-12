@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿San Valentín conmigo?</title>
+
+    <!-- Fuente romántica -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #ff4e8a, #ff9ecb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 35px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(15px);
+            width: 100%;
+            max-width: 420px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: 600;
+        }
+
+        .yes {
+            background-color: #ffffff;
+            color: #ff4e8a;
+            box-shadow: 0 5px 15px rgba(255,255,255,0.4);
+        }
+
+        .yes:hover {
+            transform: scale(1.05);
+            background-color: #ffe3ef;
+        }
+
+        .no {
+            background-color: #ff2e63;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .no:hover {
+            transform: scale(1.05);
+            background-color: #ff4d7f;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            min-height: 40px;
+        }
+
+        /* Animación entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Corazones flotando */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.7; }
+            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        }
+
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>¿Quieres ser mi cita este San Valentín? ❤️</h1>
+        
+
+        <button class="yes" onclick="sayYes()">Sí quiero 💕</button>
+        <button class="no" onclick="sayNo()">No 😢</button>
+
+        <div class="message" id="response"></div>
+    </div>
+
+    <script>
+        function sayYes() {
+            document.getElementById('response').innerHTML = "¡Perfecto mi amor! 💖<br><br>Nuestra cita será: Videollamada juntos, cenando VICIO 🍔";
+        }
+
+        function sayNo() {
+            document.getElementById('response').innerHTML = "❌ Error 404: Esa opción no existe 😜 Inténtalo otra vez.";
+        }
+
+        // Generar corazones flotando
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 800);
+    </script>
+
+</body>
+</html>
